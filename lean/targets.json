@@ -24,6 +24,30 @@
           "value": "判定双方都能对各自的子系统编码且只信任消息维数时，乘积测量是否会使某些纠缠态在任何协议中都无法得到认证。"
         }
       },
+      "review": {
+        "boundary_cases": "A one-dimensional source side precludes a nonseparable density operator. One-dimensional messages still admit legal protocols and a direct simulator. Normalization excludes empty families that would need to sum to a nonzero identity or to one.",
+        "correspondence": {
+          "conclusion": "For each allowed assisted protocol there must exist a same-dimension unassisted strategy whose conditional outcome law agrees for every input triple and each outcome.",
+          "correspondence": "Proposition 1 supplies the standard scenario analogue through exact simulation of any allowed correlation from a state with the stated limitation. Table I transfers that existence question to the two-sender scenario. Equations eighteen and nineteen identify the probability tables compared.",
+          "definitions": "Read both orders of one-way adaptive product measurement from Section II together with the symmetric local encoding and comparison models in Section V. Finite Kraus families and convex mixtures make those ingredients explicit.",
+          "hypotheses": "The two finite source dimensions are positive. A single entangled density operator is selected before the positive message dimension, finite nonempty alphabets, local channels and receiver measurements are quantified.",
+          "reviewer": "site-review-gATsqJ4OfKykQgWK1Q2V-99Ep_-HD5WxQTlJrix26wo",
+          "scope": "The target takes the existence clause of Table I. The adjoining discussion suggests a classifying operational property and reports numerical evidence concerning teleportation usefulness. Conjecture one and the pure-state optimum concern a specified communication game.",
+          "source_statement": "The four authors explicitly ask whether a counterpart of Proposition 1 exists in the symmetric scenario in the caption of Table I on page eight. The adjoining discussion revisits the existence question in terms of operational nonclassicality."
+        },
+        "dependencies": "The Lean file imports Mathlib and defines both models internally. Finite-dimensional Kraus representation, compactness and convex hull arguments justify the mathematical correspondence. Section IV supplies the analogy and Sections II and V give the protocol definitions.",
+        "domains": "Source systems have independent finite complex dimensions. Both messages have the same positive finite dimension. Inputs, reported outcomes, Kraus labels and the shared random index have finite carriers. Probabilities are real.",
+        "evidence": {
+          "audit_sha256": "51f36bdd97e4e1350aaf1af0bfd665c3425c2fd30f6b409ace2afa0de4975e9c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c07b90dfa3376d8b23b1f5c6aa5a7fbdd922b1da97c7debfea7843fe99c76ab3"
+        },
+        "nonvacuity": "At any positive source and message dimensions, replacement channels and a fixed reported outcome give admissible protocols. The entanglement condition has candidates on two nontrivial source systems. The target requires one such candidate to work for every legal protocol.",
+        "preparer": "site-publication-f354ab2c32c6742601fe1d540d0e0dfdae609b4e",
+        "reviewer": "site-review-gATsqJ4OfKykQgWK1Q2V-99Ep_-HD5WxQTlJrix26wo",
+        "source_sha256": "6ec4b28fa4be9c549087abe7d854900bf666c90c4178683f8eb0aa3c7fcf088b",
+        "target_digest": "f651bc7c0276d8b3533aa5e55681dd21fa5b9c7cbdc8099722e4417fe453a5a0"
+      },
       "source": {
         "authors": [
           "Pharnam Bakhshinezhad",
@@ -37,7 +61,7 @@
         "revision": "f354ab2c32c6742601fe1d540d0e0dfdae609b4e",
         "sha256": "6ec4b28fa4be9c549087abe7d854900bf666c90c4178683f8eb0aa3c7fcf088b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f651bc7c0276d8b3533aa5e55681dd21fa5b9c7cbdc8099722e4417fe453a5a0"
     }
   }
