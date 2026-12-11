@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-020509-92D8-UndetectableEntanglementInSymmetricPrepareAndMeasure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the symmetric entanglement-assisted prepare-and-measure scenario, is there a finite-dimensional entangled bipartite state $\\rho_{AB}$ with the following property? For every positive message dimension $d$, every choice of finite nonempty input alphabets $X,Y,Z$ and output alphabet $C$, every pair of local encoding families, and every product measurement protocol allowed below, a strategy with no shared entanglement reproduces the full conditional distribution $p(c\\mid x,y,z)$ using two $d$-dimensional messages.\n\nThe shared state is chosen once. A different simulation may be used for each protocol, but within a simulation the same shared-randomness law must work for all $(x,y,z)$ and the probabilities must agree for every $(x,y,z,c)$. Such a state would give a fundamental limitation analogous to Proposition 1 in the standard prepare-and-measure scenario. The question concerns the existence of that limitation.",
+          "title": "Are some entangled states undetectable by symmetric prepare-and-measure protocols with product measurements?",
+          "value": "Determines whether product measurements impose a state-dependent obstruction to entanglement certification when both parties can encode their shares and only the message dimension is trusted."
+        },
+        "zh": {
+          "statement": "在对称纠缠辅助制备与测量场景中，是否存在一个有限维二体纠缠态 $\\rho_{AB}$，使得对每个正的消息维数 $d$、每组有限非空输入集 $X,Y,Z$ 和输出集 $C$、任意两方局部编码以及下述任意乘积测量协议，都有一个无共享纠缠的策略能用两条 $d$ 维消息复现完整的条件概率分布 $p(c\\mid x,y,z)$？\n\n共享态只选取一次。不同协议可以各用一个模拟策略。每个模拟策略内，共享随机变量的分布对所有 $(x,y,z)$ 相同，两个模型的概率必须对每个 $(x,y,z,c)$ 相等。这样的状态将给出一个类似标准制备与测量场景中命题一的基本限制。这里问的是该限制是否存在。",
+          "title": "是否存在对称制备与测量协议用乘积测量无法认证的纠缠态？",
+          "value": "判定双方都能对各自的子系统编码且只信任消息维数时，乘积测量是否会使某些纠缠态在任何协议中都无法得到认证。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pharnam Bakhshinezhad",
+          "Mohammad Mehboudi",
+          "Carles Roch i Carceller",
+          "Armin Tavakoli"
+        ],
+        "locator": "Section VII, page 8, the caption of Table I and the discussion of operational nonclassicality. Section II on page 2 defines the product measurements and their adaptive forms. Section V on pages 4 and 5 defines the symmetric model and the model without shared entanglement.",
+        "path": "README.md",
+        "prior_credit": "Bakhshinezhad, Mehboudi, Roch i Carceller and Tavakoli pose the existence question in Table I. Their Proposition 1 establishes the corresponding steering limitation in the standard scenario. Their Proposition 2 gives a sufficient condition for certification using qubit messages.",
+        "revision": "f354ab2c32c6742601fe1d540d0e0dfdae609b4e",
+        "sha256": "6ec4b28fa4be9c549087abe7d854900bf666c90c4178683f8eb0aa3c7fcf088b"
+      },
+      "state": "preparing",
+      "target_digest": "f651bc7c0276d8b3533aa5e55681dd21fa5b9c7cbdc8099722e4417fe453a5a0"
+    }
+  }
 }
