@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singleton alphabets and message dimension one are included. Finite alphabets can be relabelled by the corresponding finite ordinal types.",
+      "clause": "fixed-witness-and-protocol-scope",
+      "conclusion": "One and the same entangled state must allow an exact simulation for each admissible choice of protocol parameters.",
+      "definitions": "The shared state is a unit-trace positive semidefinite matrix on the product source space. Entanglement is the failure of the separability predicate.",
+      "dependencies": "Section V supplies the two local encoders and common output dimension. The target expresses the simulation pattern from Proposition 1 within the symmetric model.",
+      "hypotheses": "Both source dimensions, the message dimension and the four alphabet sizes are positive. Every channel family and receiver setting satisfies the indicated protocol predicates.",
+      "nonvacuity": "Entangled density operators exist when both source dimensions are at least two. Legal channels and measurements also exist, so the universal protocol obligation is substantive.",
+      "quantifiers": "The source dimensions and state are fixed existentially first. The common dimension, alphabet sizes, channels and measurements are then universally quantified.",
+      "scope_and_credit": "The four authors pose the original existence question in Section VII, Table I. The target states the question as a positive existential proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a one-dimensional local system every joint density matrix is a product density. Zero coefficients are allowed and empty weights fail normalization.",
+      "clause": "bipartite-density-and-nonseparability",
+      "conclusion": "The witness lies outside the convex hull of product density matrices while remaining a density matrix on the joint space.",
+      "definitions": "A positive matrix is Hermitian with nonnegative quadratic form. A density operator adds unit trace, and separability means being a convex combination of product densities.",
+      "dependencies": "In finite dimensions the convex hull of the compact set of product densities is compact, so finite combinations also cover closed convex mixtures.",
+      "hypotheses": "Local product factors lie on the respective source spaces. Each weight is real and nonnegative and the weights sum to one.",
+      "nonvacuity": "An entangled pure state on two two-dimensional systems satisfies the witness conditions preceding universal simulation.",
+      "quantifiers": "Positivity is checked on every complex vector. Separability asks for a finite number of weights and local density matrices, with validity required at every index.",
+      "scope_and_credit": "These definitions give the finite-dimensional entangled source shared by the senders in Section V and the Table I question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero padding gives a single finite Kraus count across each sender’s inputs. An empty family cannot preserve trace on a positive-dimensional input.",
+      "clause": "finite-local-encoding",
+      "conclusion": "Alice and Bob each produce one message of the common dimension by applying their channel locally to their own share of the state.",
+      "definitions": "A channel from a finite source space to the common message space is represented by a finite family of rectangular Kraus operators.",
+      "dependencies": "The finite-dimensional Kraus representation captures the local CPTP maps of Section V. The tracePreserving predicate is defined on lines twenty-seven through twenty-nine.",
+      "hypotheses": "For each input, the sum of the products of each operator’s adjoint with itself is the identity on that sender’s source space.",
+      "nonvacuity": "A replacement channel that discards its input and prepares a fixed message density exists for every positive pair of source and message dimensions.",
+      "quantifiers": "The local encoding families are quantified for each choice of finite inputs. The trace-preservation conditions range independently over each sender’s own inputs.",
+      "scope_and_credit": "Figure 2 and Equation eighteen identify the two local channels, with each channel depending on its sender’s input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A second POVM constant in the first outcome yields the independent case. Zero effects extend branch-specific outcome sets to a common finite size.",
+      "clause": "ordered-product-measurements",
+      "conclusion": "Summing weighted tensor products over the local outcomes gives the effective joint effects, with tensor factors indexed by message order.",
+      "definitions": "The measurement uses positive local effects summing to the identity at each stage, followed by a normalized classical law over the final outcome.",
+      "dependencies": "Section II Equation two and its adaptive variants supply the formulas. The disjunction on target lines forty-nine and fifty implements both orders through the tensor argument.",
+      "hypotheses": "For each first outcome the second POVM is normalized separately. For each pair of local outcomes the classical coefficients give a probability distribution.",
+      "nonvacuity": "A one-effect identity POVM on each message and a fixed output distribution provide a legal measurement at each setting.",
+      "quantifiers": "For every receiver setting an order may be selected. In that order the second POVM may depend on the first local outcome, and the output law is indexed by both local outcomes.",
+      "scope_and_credit": "The product restriction applies to Charlie’s assisted measurement. This is the class the authors discuss in the symmetric Table I question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace of a product of Hermitian matrices is real. This expression admits zero effects and includes one-dimensional message spaces.",
+      "clause": "assisted-born-probability",
+      "conclusion": "The trace of the encoded density times the effect is the probability of the reported outcome. The Lean expression takes its real part.",
+      "definitions": "The tensor product of a pair of Kraus operators acts between the joint source and message spaces. Conjugating and summing yields the encoded state.",
+      "dependencies": "Equation eighteen supplies the assisted Born rule, while lines five through nine fix product indexing of operators and effects in the target.",
+      "hypotheses": "Each local channel preserves trace and the receiver effect belongs to a normalized POVM built from ordered local measurements and stochastic post-processing.",
+      "nonvacuity": "Trace preservation and POVM normalization imply that summing the probabilities over all outputs gives one for each input triple.",
+      "quantifiers": "For each setting, outcome and pair of sender inputs the encoded matrix is formed from all pairs of Kraus labels.",
+      "scope_and_credit": "The authors use this formula for the symmetric assisted model and investigate certification when the assisted effects come from product measurements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Point masses represent a single strategy. The receiver’s effects may be entangled, and singleton alphabets and dimension one are allowed.",
+      "clause": "unassisted-strategy",
+      "conclusion": "Each component implements the unassisted conditional law in Equation nineteen. A classical mixture over these strategies is shared among all parties.",
+      "definitions": "The two preparations are density matrices of the message dimension. Charlie uses an arbitrary joint POVM at every setting and shared random value.",
+      "dependencies": "Section V permits classical shared randomness and joint effects in the comparison model. The frozen definitions impose positivity and normalization directly.",
+      "hypotheses": "A single finite index law has nonnegative weights summing to one. Each preparation depends on its own sender’s input and the shared index.",
+      "nonvacuity": "Fixed local states and a joint POVM that reports a chosen outcome supply valid unassisted strategies for every legal size.",
+      "quantifiers": "For each fixed assisted protocol, the distribution, local preparations and receiver POVM are existentially chosen together.",
+      "scope_and_credit": "The original authors distinguish product measurements in the assisted protocol and arbitrary measurements in the no-shared-entanglement comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes outcomes of probability zero and singleton alphabets. A game score is one linear functional of the probability table.",
+      "clause": "entrywise-equality",
+      "conclusion": "Exact equality at every tuple reproduces the entire conditional table. The positive proposition requires this for each protocol using the fixed witness.",
+      "definitions": "The left side is the assisted Born trace. The right side averages the real Born traces of product preparations against joint effects.",
+      "dependencies": "Equations eighteen and nineteen supply the two sides. Proposition 1 motivates reproduction of a complete conditional law.",
+      "hypotheses": "The simulated message dimension and alphabets match the assisted ones. The simulator uses one probability distribution independent of the input tuple.",
+      "nonvacuity": "The nonempty domains admit legal protocols with different conditional probabilities, so reproducing a chosen outcome table is a substantive obligation.",
+      "quantifiers": "Every input triple and reported outcome are quantified after the choice of a simulator and of its single common weight function.",
+      "scope_and_credit": "Table I asks about existence of the symmetric limitation itself. Section VII also discusses a possible operational characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-component law is allowed. With table length D, at most D plus one components suffice, and the Lean target leaves the count existential.",
+      "clause": "finite-shared-randomness",
+      "conclusion": "Finite mixtures suffice even starting with unrestricted classical randomness. Convexity covers input-independent mixtures of assisted protocols simulated at the same state.",
+      "definitions": "The fixed-component strategy space is a finite product of compact density and POVM sets. Its tables form a compact continuous image.",
+      "dependencies": "Compactness of finite-dimensional density and POVM sets and finite-dimensional convexity justify the reduction to finite shared randomness.",
+      "hypotheses": "A probability measure on that image has its average in its compact convex hull. Carathéodory’s theorem gives a finite combination with the same average.",
+      "nonvacuity": "At every legal dimension and set of alphabets there is a finite real table of probabilities, including the case of one possible output.",
+      "quantifiers": "At fixed dimension and alphabets the entire conditional table uses one input-independent mixture whose size may vary with the protocol.",
+      "scope_and_credit": "Section V allows classical shared randomness. Finite mixtures implement that convention in the frozen comparison model.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c07b90dfa3376d8b23b1f5c6aa5a7fbdd922b1da97c7debfea7843fe99c76ab3",
+  "repository": "lean4human/L4H-20261211-020509-92D8-UndetectableEntanglementInSymmetricPrepareAndMeasure",
+  "reviewer_operation": "site-review-gATsqJ4OfKykQgWK1Q2V-99Ep_-HD5WxQTlJrix26wo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The caption of Table I explicitly asks for existence of a symmetric counterpart to the limitation in Proposition 1. That proposition gives simulation of every allowed probability distribution for a fixed state in the standard scenario. Section II supplies the two adaptive measurement orders and Section V supplies both symmetric correlation models. The frozen proposition follows these ingredients from the fixed entangled state through universal finite protocol choices to exact simulation of the whole table. The claimed scope is the existence question. The paper also discusses what operational property might characterize such a limit and gives separate results and questions about individual games.",
+  "source_digest": "6ec4b28fa4be9c549087abe7d854900bf666c90c4178683f8eb0aa3c7fcf088b",
+  "target_id": "proposition"
+}

@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the symmetric entanglement-assisted prepare-and-measure scenario, is there a finite-dimensional entangled bipartite state $\\rho_{AB}$ with the following property? For every positive message dimension $d$, every choice of finite nonempty input alphabets $X,Y,Z$ and output alphabet $C$, every pair of local encoding families, and every product measurement protocol allowed below, a strategy with no shared entanglement reproduces the full conditional distribution $p(c\\mid x,y,z)$ using two $d$-dimensional messages.\n\nThe shared state is chosen once. A different simulation may be used for each protocol, but within a simulation the same shared-randomness law must work for all $(x,y,z)$ and the probabilities must agree for every $(x,y,z,c)$. Such a state would give a fundamental limitation analogous to Proposition 1 in the standard prepare-and-measure scenario. The question concerns the existence of that limitation.",
+      "id": "fixed-witness-and-protocol-scope",
+      "lean_fragment": "  ∃ (a b : ℕ) (ρ : Square (a * b)),\n    0 < a ∧ 0 < b ∧ density (a * b) ρ ∧ ¬ separable a b ρ ∧\n      ∀ (d nx ny nz nc ka kb : ℕ)\n        (alice : Fin nx → Fin ka → Matrix (Fin d) (Fin a) ℂ)\n        (bob : Fin ny → Fin kb → Matrix (Fin d) (Fin b) ℂ)\n        (M : Fin nz → Fin nc → Square (d * d)),\n        0 < d → 0 < nx → 0 < ny → 0 < nz → 0 < nc →\n        (∀ x, tracePreserving a d ka (alice x)) →\n        (∀ y, tracePreserving b d kb (bob y)) →\n        (∀ z, measuredInOrder d nc (fun A B => tensor A B) (M z) ∨\n          measuredInOrder d nc (fun B A => tensor A B) (M z)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**State and encoding.** The local source dimensions are arbitrary positive finite integers. The density matrix $\\rho_{AB}$ is entangled when it cannot be expressed as a finite convex combination of product density matrices on the two source systems. Alice and Bob receive $x\\in X$ and $y\\in Y$ and apply local completely positive trace-preserving channels $\\Lambda_x$ and $\\Gamma_y$. Each sends a system of dimension $d$ to Charlie.",
+      "id": "bipartite-density-and-nonseparability",
+      "lean_fragment": "  let positive := fun (n : ℕ) (A : Square n) =>\n    Matrix.conjTranspose A = A ∧\n      ∀ v : Fin n → ℂ, 0 ≤\n        (Finset.univ.sum fun i : Fin n =>\n          Finset.univ.sum fun j : Fin n => star (v i) * A i j * v j).re\n  let density := fun (n : ℕ) (A : Square n) =>\n    positive n A ∧ Matrix.trace A = 1\n  let distribution := fun (n : ℕ) (q : Fin n → ℝ) =>\n    (∀ i, 0 ≤ q i) ∧ Finset.univ.sum q = 1\n  let povm := fun (n outcomes : ℕ) (M : Fin outcomes → Square n) =>\n    (∀ i, positive n (M i)) ∧ Finset.univ.sum M = 1\n  let separable := fun (a b : ℕ) (ρ : Square (a * b)) =>\n    ∃ (count : ℕ) (q : Fin count → ℝ)\n      (α : Fin count → Square a) (β : Fin count → Square b),\n      distribution count q ∧\n        (∀ l, density a (α l) ∧ density b (β l)) ∧\n        ρ = Finset.univ.sum (fun l : Fin count => (q l : ℂ) • tensor (α l) (β l))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**State and encoding.** The local source dimensions are arbitrary positive finite integers. The density matrix $\\rho_{AB}$ is entangled when it cannot be expressed as a finite convex combination of product density matrices on the two source systems. Alice and Bob receive $x\\in X$ and $y\\in Y$ and apply local completely positive trace-preserving channels $\\Lambda_x$ and $\\Gamma_y$. Each sends a system of dimension $d$ to Charlie.",
+      "id": "finite-local-encoding",
+      "lean_fragment": "      ∀ (d nx ny nz nc ka kb : ℕ)\n        (alice : Fin nx → Fin ka → Matrix (Fin d) (Fin a) ℂ)\n        (bob : Fin ny → Fin kb → Matrix (Fin d) (Fin b) ℂ)\n        (M : Fin nz → Fin nc → Square (d * d)),\n        0 < d → 0 < nx → 0 < ny → 0 < nz → 0 < nc →\n        (∀ x, tracePreserving a d ka (alice x)) →\n        (∀ y, tracePreserving b d kb (bob y)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**Charlie's measurements.** For each $z\\in Z$, Charlie uses local POVMs on the two messages and applies a stochastic rule to the two outcomes to produce $c\\in C$. The POVMs may be independent or one-way adaptive in either order. If the first message is measured first, the effective effects have the form\n$$\n M_{c\\mid z}=\\sum_{i,j}t_z(c\\mid i,j)\\,A_{i\\mid z}\\otimes B_{j\\mid z,i}.\n$$\nHere $\\{A_{i\\mid z}\\}_i$ is a POVM, $\\{B_{j\\mid z,i}\\}_j$ is a POVM for each $i$, and $t_z(\\cdot\\mid i,j)$ is a probability distribution. Measuring the second message first gives the other order with the tensor factors still ordered by message. In the independent case the second POVM is independent of the first outcome. The induced probabilities are",
+      "id": "ordered-product-measurements",
+      "lean_fragment": "  let measuredInOrder := fun (d outcomes : ℕ)\n      (combine : Square d → Square d → Square (d * d)) (M : Fin outcomes → Square (d * d)) =>\n    ∃ (first second : ℕ) (A : Fin first → Square d)\n      (B : Fin first → Fin second → Square d)\n      (q : Fin first → Fin second → Fin outcomes → ℝ),\n      povm d first A ∧\n        (∀ i, povm d second (B i)) ∧\n        (∀ i j, distribution outcomes (q i j)) ∧\n        ∀ c, M c = Finset.univ.sum (fun i : Fin first =>\n          Finset.univ.sum (fun j : Fin second => (q i j c : ℂ) • combine (A i) (B i j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\{A_{i\\mid z}\\}_i$ is a POVM, $\\{B_{j\\mid z,i}\\}_j$ is a POVM for each $i$, and $t_z(\\cdot\\mid i,j)$ is a probability distribution. Measuring the second message first gives the other order with the tensor factors still ordered by message. In the independent case the second POVM is independent of the first outcome. The induced probabilities are\n$$\n p(c\\mid x,y,z)=\\operatorname{tr}\\!\\left((\\Lambda_x\\otimes\\Gamma_y)(\\rho_{AB})M_{c\\mid z}\\right).\n$$",
+      "id": "assisted-born-probability",
+      "lean_fragment": "            ∀ x y z c,\n              let encoded : Square (d * d) :=\n                Finset.univ.sum fun i : Fin ka =>\n                  Finset.univ.sum fun j : Fin kb =>\n                    let K := tensor (alice x i) (bob y j)\n                    K * ρ * Matrix.conjTranspose K\n              (Matrix.trace (encoded * M z c)).re =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "**Simulation.** Alice, Bob and Charlie may share an input-independent classical variable $\\lambda$ with probabilities $q_\\lambda$. Conditional on it, Alice and Bob send arbitrary $d$-dimensional density matrices $\\alpha_{x,\\lambda}$ and $\\beta_{y,\\lambda}$. Charlie may use any joint POVM $\\{N_{c\\mid z,\\lambda}\\}_{c\\in C}$ on both messages. The simulated probabilities are\n$$\n p_{\\mathrm{sim}}(c\\mid x,y,z)\n =\\sum_\\lambda q_\\lambda\\,\\operatorname{tr}\\!\\left((\\alpha_{x,\\lambda}\\otimes\\beta_{y,\\lambda})N_{c\\mid z,\\lambda}\\right).\n$$",
+      "id": "unassisted-strategy",
+      "lean_fragment": "        ∃ (count : ℕ) (q : Fin count → ℝ)\n          (α : Fin count → Fin nx → Square d)\n          (β : Fin count → Fin ny → Square d)\n          (N : Fin count → Fin nz → Fin nc → Square (d * d)),\n          distribution count q ∧\n            (∀ l x, density d (α l x)) ∧\n            (∀ l y, density d (β l y)) ∧\n            (∀ l z, povm (d * d) nc (N l z)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The shared state is chosen once. A different simulation may be used for each protocol, but within a simulation the same shared-randomness law must work for all $(x,y,z)$ and the probabilities must agree for every $(x,y,z,c)$. Such a state would give a fundamental limitation analogous to Proposition 1 in the standard prepare-and-measure scenario. The question concerns the existence of that limitation.",
+      "id": "entrywise-equality",
+      "lean_fragment": "            ∀ x y z c,\n              let encoded : Square (d * d) :=\n                Finset.univ.sum fun i : Fin ka =>\n                  Finset.univ.sum fun j : Fin kb =>\n                    let K := tensor (alice x i) (bob y j)\n                    K * ρ * Matrix.conjTranspose K\n              (Matrix.trace (encoded * M z c)).re =\n                Finset.univ.sum (fun l : Fin count =>\n                  q l * (Matrix.trace (tensor (α l x) (β l y) * N l z c)).re)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Finite mixtures suffice for these finite alphabets, since the set of correlations with a fixed shared random value is compact in a finite-dimensional real vector space. Input-independent mixtures of assisted protocols with the fixed state are covered by mixing their respective simulations.",
+      "id": "finite-shared-randomness",
+      "lean_fragment": "        ∃ (count : ℕ) (q : Fin count → ℝ)\n          (α : Fin count → Fin nx → Square d)\n          (β : Fin count → Fin ny → Square d)\n          (N : Fin count → Fin nz → Fin nc → Square (d * d)),\n          distribution count q ∧\n            (∀ l x, density d (α l x)) ∧\n            (∀ l y, density d (β l y)) ∧\n            (∀ l z, povm (d * d) nc (N l z)) ∧\n            ∀ x y z c,\n              let encoded : Square (d * d) :=\n                Finset.univ.sum fun i : Fin ka =>\n                  Finset.univ.sum fun j : Fin kb =>\n                    let K := tensor (alice x i) (bob y j)\n                    K * ρ * Matrix.conjTranspose K\n              (Matrix.trace (encoded * M z c)).re =\n                Finset.univ.sum (fun l : Fin count =>\n                  q l * (Matrix.trace (tensor (α l x) (β l y) * N l z c)).re)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f354ab2c32c6742601fe1d540d0e0dfdae609b4e",
+  "reading": {
+    "en": {
+      "contribution": "The formulation asks for one finite dimensional entangled state and an exact simulation for each allowed protocol. The simulator uses messages of the same dimension, arbitrary joint measurements, and classical randomness with a law independent of the inputs.",
+      "credit": "Pharnam Bakhshinezhad, Mohammad Mehboudi, Carles Roch i Carceller and Armin Tavakoli posed the existence question in the caption of Table I. Their Proposition 1 supplies the standard scenario comparison and Proposition 2 gives a sufficient condition for certification with qubit messages.",
+      "motivation": "The symmetric scenario can certify some states beyond the steering limitation of the standard scenario. The question asks whether any fixed entangled state nevertheless escapes certification in every symmetric protocol with product measurements.",
+      "statement": "In the symmetric entanglement-assisted prepare-and-measure scenario, is there a finite-dimensional entangled bipartite state $\\rho_{AB}$ with the following property? For every positive message dimension $d$, every choice of finite nonempty input alphabets $X,Y,Z$ and output alphabet $C$, every pair of local encoding families, and every product measurement protocol allowed below, a strategy with no shared entanglement reproduces the full conditional distribution $p(c\\mid x,y,z)$ using two $d$-dimensional messages.\n\nThe shared state is chosen once. A different simulation may be used for each protocol, but within a simulation the same shared-randomness law must work for all $(x,y,z)$ and the probabilities must agree for every $(x,y,z,c)$. Such a state would give a fundamental limitation analogous to Proposition 1 in the standard prepare-and-measure scenario. The question concerns the existence of that limitation.",
+      "title": "Are some entangled states undetectable by symmetric prepare-and-measure protocols with product measurements?"
+    },
+    "zh": {
+      "contribution": "题面将存在性落实为一个有限维纠缠态和对每种允许协议的精确模拟。模拟沿用相同消息维数，允许任意联合测量，并可使用分布与输入无关的共享经典随机性。",
+      "credit": "Pharnam Bakhshinezhad、Mohammad Mehboudi、Carles Roch i Carceller 和 Armin Tavakoli 在表一图注提出该存在性问题。命题一给出标准场景的对照限制，命题二给出量子比特消息下可认证的充分条件。",
+      "motivation": "对称场景可认证一些超出标准场景转向限制的纠缠态。原文进一步询问，是否仍有某个固定纠缠态在每一种采用乘积测量的对称协议中都无法被认证。",
+      "statement": "在对称纠缠辅助制备与测量场景中，是否存在一个有限维二体纠缠态 $\\rho_{AB}$，使得对每个正的消息维数 $d$、每组有限非空输入集 $X,Y,Z$ 和输出集 $C$、任意两方局部编码以及下述任意乘积测量协议，都有一个无共享纠缠的策略能用两条 $d$ 维消息复现完整的条件概率分布 $p(c\\mid x,y,z)$？\n\n共享态只选取一次。不同协议可以各用一个模拟策略。每个模拟策略内，共享随机变量的分布对所有 $(x,y,z)$ 相同，两个模型的概率必须对每个 $(x,y,z,c)$ 相等。这样的状态将给出一个类似标准制备与测量场景中命题一的基本限制。这里问的是该限制是否存在。",
+      "title": "是否存在对称制备与测量协议用乘积测量无法认证的纠缠态？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-020509-92D8-UndetectableEntanglementInSymmetricPrepareAndMeasure",
+  "review_scope": {
+    "boundary_cases": "A one-dimensional source side precludes a nonseparable density operator. One-dimensional messages still admit legal protocols and a direct simulator. Normalization excludes empty families that would need to sum to a nonzero identity or to one.",
+    "correspondence": {
+      "conclusion": "For each allowed assisted protocol there must exist a same-dimension unassisted strategy whose conditional outcome law agrees for every input triple and each outcome.",
+      "correspondence": "Proposition 1 supplies the standard scenario analogue through exact simulation of any allowed correlation from a state with the stated limitation. Table I transfers that existence question to the two-sender scenario. Equations eighteen and nineteen identify the probability tables compared.",
+      "definitions": "Read both orders of one-way adaptive product measurement from Section II together with the symmetric local encoding and comparison models in Section V. Finite Kraus families and convex mixtures make those ingredients explicit.",
+      "hypotheses": "The two finite source dimensions are positive. A single entangled density operator is selected before the positive message dimension, finite nonempty alphabets, local channels and receiver measurements are quantified.",
+      "reviewer": "site-review-gATsqJ4OfKykQgWK1Q2V-99Ep_-HD5WxQTlJrix26wo",
+      "scope": "The target takes the existence clause of Table I. The adjoining discussion suggests a classifying operational property and reports numerical evidence concerning teleportation usefulness. Conjecture one and the pure-state optimum concern a specified communication game.",
+      "source_statement": "The four authors explicitly ask whether a counterpart of Proposition 1 exists in the symmetric scenario in the caption of Table I on page eight. The adjoining discussion revisits the existence question in terms of operational nonclassicality."
+    },
+    "dependencies": "The Lean file imports Mathlib and defines both models internally. Finite-dimensional Kraus representation, compactness and convex hull arguments justify the mathematical correspondence. Section IV supplies the analogy and Sections II and V give the protocol definitions.",
+    "domains": "Source systems have independent finite complex dimensions. Both messages have the same positive finite dimension. Inputs, reported outcomes, Kraus labels and the shared random index have finite carriers. Probabilities are real.",
+    "nonvacuity": "At any positive source and message dimensions, replacement channels and a fixed reported outcome give admissible protocols. The entanglement condition has candidates on two nontrivial source systems. The target requires one such candidate to work for every legal protocol.",
+    "preparer": "site-publication-f354ab2c32c6742601fe1d540d0e0dfdae609b4e",
+    "reviewer": "site-review-gATsqJ4OfKykQgWK1Q2V-99Ep_-HD5WxQTlJrix26wo",
+    "source_sha256": "6ec4b28fa4be9c549087abe7d854900bf666c90c4178683f8eb0aa3c7fcf088b",
+    "target_digest": "f651bc7c0276d8b3533aa5e55681dd21fa5b9c7cbdc8099722e4417fe453a5a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pharnam Bakhshinezhad",
+      "Mohammad Mehboudi",
+      "Carles Roch i Carceller",
+      "Armin Tavakoli"
+    ],
+    "locator": "Section VII, page 8, the caption of Table I and the discussion of operational nonclassicality. Section II on page 2 defines the product measurements and their adaptive forms. Section V on pages 4 and 5 defines the symmetric model and the model without shared entanglement.",
+    "path": "README.md",
+    "prior_credit": "Bakhshinezhad, Mehboudi, Roch i Carceller and Tavakoli pose the existence question in Table I. Their Proposition 1 establishes the corresponding steering limitation in the standard scenario. Their Proposition 2 gives a sufficient condition for certification using qubit messages.",
+    "revision": "f354ab2c32c6742601fe1d540d0e0dfdae609b4e",
+    "sha256": "6ec4b28fa4be9c549087abe7d854900bf666c90c4178683f8eb0aa3c7fcf088b"
+  },
+  "source_digest": "6ec4b28fa4be9c549087abe7d854900bf666c90c4178683f8eb0aa3c7fcf088b",
+  "sources": {
+    "README.md": {
+      "sha256": "6ec4b28fa4be9c549087abe7d854900bf666c90c4178683f8eb0aa3c7fcf088b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Square := fun n : ℕ => Matrix (Fin n) (Fin n) ℂ\n  let tensor :\n      {mA mB nA nB : ℕ} →\n        Matrix (Fin mA) (Fin nA) ℂ → Matrix (Fin mB) (Fin nB) ℂ →\n          Matrix (Fin (mA * mB)) (Fin (nA * nB)) ℂ :=\n    fun A B => Matrix.reindex finProdFinEquiv finProdFinEquiv (Matrix.kronecker A B)\n  let positive := fun (n : ℕ) (A : Square n) =>\n    Matrix.conjTranspose A = A ∧\n      ∀ v : Fin n → ℂ, 0 ≤\n        (Finset.univ.sum fun i : Fin n =>\n          Finset.univ.sum fun j : Fin n => star (v i) * A i j * v j).re\n  let density := fun (n : ℕ) (A : Square n) =>\n    positive n A ∧ Matrix.trace A = 1\n  let distribution := fun (n : ℕ) (q : Fin n → ℝ) =>\n    (∀ i, 0 ≤ q i) ∧ Finset.univ.sum q = 1\n  let povm := fun (n outcomes : ℕ) (M : Fin outcomes → Square n) =>\n    (∀ i, positive n (M i)) ∧ Finset.univ.sum M = 1\n  let separable := fun (a b : ℕ) (ρ : Square (a * b)) =>\n    ∃ (count : ℕ) (q : Fin count → ℝ)\n      (α : Fin count → Square a) (β : Fin count → Square b),\n      distribution count q ∧\n        (∀ l, density a (α l) ∧ density b (β l)) ∧\n        ρ = Finset.univ.sum (fun l : Fin count => (q l : ℂ) • tensor (α l) (β l))\n  let tracePreserving := fun (src dst count : ℕ)\n      (K : Fin count → Matrix (Fin dst) (Fin src) ℂ) =>\n    Finset.univ.sum (fun i : Fin count => Matrix.conjTranspose (K i) * K i) = 1\n  let measuredInOrder := fun (d outcomes : ℕ)\n      (combine : Square d → Square d → Square (d * d)) (M : Fin outcomes → Square (d * d)) =>\n    ∃ (first second : ℕ) (A : Fin first → Square d)\n      (B : Fin first → Fin second → Square d)\n      (q : Fin first → Fin second → Fin outcomes → ℝ),\n      povm d first A ∧\n        (∀ i, povm d second (B i)) ∧\n        (∀ i j, distribution outcomes (q i j)) ∧\n        ∀ c, M c = Finset.univ.sum (fun i : Fin first =>\n          Finset.univ.sum (fun j : Fin second => (q i j c : ℂ) • combine (A i) (B i j)))\n  ∃ (a b : ℕ) (ρ : Square (a * b)),\n    0 < a ∧ 0 < b ∧ density (a * b) ρ ∧ ¬ separable a b ρ ∧\n      ∀ (d nx ny nz nc ka kb : ℕ)\n        (alice : Fin nx → Fin ka → Matrix (Fin d) (Fin a) ℂ)\n        (bob : Fin ny → Fin kb → Matrix (Fin d) (Fin b) ℂ)\n        (M : Fin nz → Fin nc → Square (d * d)),\n        0 < d → 0 < nx → 0 < ny → 0 < nz → 0 < nc →\n        (∀ x, tracePreserving a d ka (alice x)) →\n        (∀ y, tracePreserving b d kb (bob y)) →\n        (∀ z, measuredInOrder d nc (fun A B => tensor A B) (M z) ∨\n          measuredInOrder d nc (fun B A => tensor A B) (M z)) →\n        ∃ (count : ℕ) (q : Fin count → ℝ)\n          (α : Fin count → Fin nx → Square d)\n          (β : Fin count → Fin ny → Square d)\n          (N : Fin count → Fin nz → Fin nc → Square (d * d)),\n          distribution count q ∧\n            (∀ l x, density d (α l x)) ∧\n            (∀ l y, density d (β l y)) ∧\n            (∀ l z, povm (d * d) nc (N l z)) ∧\n            ∀ x y z c,\n              let encoded : Square (d * d) :=\n                Finset.univ.sum fun i : Fin ka =>\n                  Finset.univ.sum fun j : Fin kb =>\n                    let K := tensor (alice x i) (bob y j)\n                    K * ρ * Matrix.conjTranspose K\n              (Matrix.trace (encoded * M z c)).re =\n                Finset.univ.sum (fun l : Fin count =>\n                  q l * (Matrix.trace (tensor (α l x) (β l y) * N l z c)).re)\n",
+    "state": "preparing",
+    "target_digest": "f651bc7c0276d8b3533aa5e55681dd21fa5b9c7cbdc8099722e4417fe453a5a0"
+  },
+  "target_id": "proposition"
+}
